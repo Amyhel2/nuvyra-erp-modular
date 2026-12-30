@@ -1,0 +1,17 @@
+{
+    "AccessControl": false,
+    "Organization": true,
+    "Settings": false,
+    "CRM": false,
+    "Catalog": false,
+    "Inventory": false,
+    "Purchasing": false,
+    "Sales": false,
+    "POS": false,
+    "Manufacturing": false,
+    "Treasury": false,
+    "Accounting": false,
+    "HR": false,
+    "Projects": false,
+    "Analytics": false
+}

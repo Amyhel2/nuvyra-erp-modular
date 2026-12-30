@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../Modules/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Design tokens corporativos mate / institucionales */
+    --color-canvas: #E6EBEF;
+    --color-surface: #F7F9FA;
+    --color-surface-elevated: #FFFFFF;
+    --color-border-subtle: #D2DBE2;
+    --color-border-strong: #B6C2CC;
+
+    --color-primary: #1F3A52;
+    --color-primary-hover: #172D40;
+    --color-primary-soft: #E3EBF1;
+
+    --color-sidebar: #1D2B38;
+    --color-sidebar-hover: #27394A;
+
+    --color-ink: #1E293B;
+    --color-ink-muted: #556473;
+
+    /* Semánticos */
+    --color-success: #1F6F54;
+    --color-warning: #9A6700;
+    --color-error: #A63232;
+    --color-info: #255B85;
+}
+
+@layer base {
+    html {
+        color: var(--color-ink);
+        background-color: var(--color-canvas);
+        font-family: var(--font-sans);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.nuvyra-guest-bg {
+    background-color: var(--color-canvas);
+    background-image:
+        linear-gradient(to right, rgba(31, 58, 82, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 58, 82, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+

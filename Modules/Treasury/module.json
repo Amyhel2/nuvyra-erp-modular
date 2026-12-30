@@ -1,0 +1,9 @@
+{
+    "name": "Treasury",
+    "alias": "treasury",
+    "description": "Módulo de Tesorería, Flujo de Caja, Cuentas y Aportes",
+    "keywords": [],
+    "priority": 0,
+    "providers": [],
+    "files": []
+}
