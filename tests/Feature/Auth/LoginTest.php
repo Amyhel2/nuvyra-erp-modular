@@ -7,6 +7,7 @@ namespace Tests\Feature\Auth;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
+use Modules\Settings\Infrastructure\Persistence\Eloquent\Models\AuditLog;
 use Tests\TestCase;
 
 final class LoginTest extends TestCase
@@ -33,11 +34,12 @@ final class LoginTest extends TestCase
             ->assertSee('Iniciar sesión');
     }
 
-    public function test_user_can_authenticate_with_valid_credentials(): void
+    public function test_user_can_authenticate_with_valid_credentials_and_records_audit(): void
     {
         $user = User::factory()->create([
             'email' => 'usuario@nuvyra.local',
             'password' => 'Secret123!',
+            'status' => 'active',
         ]);
 
         Livewire::test('pages::auth.login')
@@ -48,6 +50,38 @@ final class LoginTest extends TestCase
             ->assertRedirect(route('dashboard'));
 
         $this->assertAuthenticatedAs($user);
+
+        $user->refresh();
+        $this->assertNotNull($user->last_login_at);
+
+        $this->assertTrue(
+            AuditLog::query()
+                ->where('user_id', $user->id)
+                ->where('module_code', 'access_control')
+                ->where('action', 'login')
+                ->exists(),
+        );
+    }
+
+    public function test_suspended_user_cannot_authenticate(): void
+    {
+        User::factory()->create([
+            'email' => 'suspendido@nuvyra.local',
+            'password' => 'Secret123!',
+            'status' => 'suspended',
+        ]);
+
+        $component = Livewire::test('pages::auth.login')
+            ->set('email', 'suspendido@nuvyra.local')
+            ->set('password', 'Secret123!')
+            ->call('authenticate')
+            ->assertHasErrors(['email']);
+
+        $this->assertStringContainsString(
+            'inactiva o suspendida',
+            $component->errors()->first('email'),
+        );
+        $this->assertGuest();
     }
 
     public function test_user_cannot_authenticate_with_invalid_credentials(): void

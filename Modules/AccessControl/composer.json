@@ -1,0 +1,28 @@
+{
+    "name": "nwidart/accesscontrol",
+    "description": "AccessControl module for Nuvyra ERP.",
+    "authors": [
+        {
+            "name": "Nuvyra ERP",
+            "email": "dev@nuvyra.local"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\AccessControl\\": "app/",
+            "Modules\\AccessControl\\Database\\Factories\\": "database/factories/",
+            "Modules\\AccessControl\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\AccessControl\\Tests\\": "tests/"
+        }
+    }
+}

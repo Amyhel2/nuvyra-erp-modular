@@ -1,11 +1,11 @@
 {
     "name": "AccessControl",
     "alias": "accesscontrol",
-    "description": "",
+    "description": "Módulo de Personas, Usuarios, Roles y Permisos",
     "keywords": [],
     "priority": 0,
     "providers": [
-        
+        "Modules\\AccessControl\\Providers\\AccessControlServiceProvider"
     ],
     "files": []
 }

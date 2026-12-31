@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,13 +14,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::query()->firstOrCreate(
-            ['email' => 'admin@nuvyra.local'],
-            [
-                'name' => 'Administrador Nuvyra',
-                'password' => 'Admin1234!',
-                'email_verified_at' => now(),
-            ],
-        );
+        $this->call([
+            CoreModulesSeeder::class,
+            CurrenciesSeeder::class,
+            RolesAndPermissionsSeeder::class,
+            InitialCompanySeeder::class,
+        ]);
     }
 }

@@ -12,6 +12,7 @@
         "livewire/livewire": "^4.4",
         "mhmiton/laravel-modules-livewire": "^6.2",
         "nwidart/laravel-modules": "^12.0",
+        "spatie/laravel-permission": "^6.25",
         "stancl/tenancy": "^3.10",
         "wikimedia/composer-merge-plugin": "^2.1"
     },

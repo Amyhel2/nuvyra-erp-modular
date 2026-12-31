@@ -1,11 +1,11 @@
 {
     "name": "Settings",
     "alias": "settings",
-    "description": "",
+    "description": "Módulo de Monedas, Parámetros Generales y Auditoría",
     "keywords": [],
     "priority": 0,
     "providers": [
-        
+        "Modules\\Settings\\Providers\\SettingsServiceProvider"
     ],
     "files": []
 }

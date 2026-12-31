@@ -1,7 +1,8 @@
 @php
     $menuSections = app(\App\Core\Navigation\ModuleMenuRegistry::class)->sections();
     $user = auth()->user();
-    $companyName = config('app.company_name') ?: null;
+    $companyName = app(\App\Core\Tenancy\CompanyContext::class)->current()?->trade_name
+        ?? (config('app.company_name') ?: null);
     $userInitials = collect(explode(' ', trim($user?->name ?? 'U')))
         ->filter()
         ->take(2)
@@ -181,10 +182,7 @@
                     </div>
 
                     <div class="flex items-center gap-3 sm:gap-4">
-                        <span class="hidden items-center gap-1.5 rounded-md border border-border-subtle bg-canvas/60 px-2.5 py-1 text-xs font-medium text-ink-muted md:inline-flex">
-                            <span class="h-1.5 w-1.5 rounded-full {{ $companyName ? 'bg-success' : 'bg-border-strong' }}" aria-hidden="true"></span>
-                            {{ $companyName ?? 'Sin empresa configurada' }}
-                        </span>
+                        <livewire:organization::company-switcher />
 
                         {{-- Menú de usuario --}}
                         <div class="relative" @click.outside="userMenuOpen = false">

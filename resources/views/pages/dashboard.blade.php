@@ -19,23 +19,23 @@ new #[Layout('layouts::app')] #[Title('Inicio')] class extends Component
             ],
             [
                 'name' => 'Organización y empresas',
-                'description' => 'Empresas, datos fiscales (NIT), sucursales y registro de socios.',
-                'status' => 'Siguiente',
+                'description' => 'Empresas, datos fiscales (NIT), sucursales y selector de empresa activa.',
+                'status' => 'Activo',
             ],
             [
                 'name' => 'Control de acceso (RBAC)',
                 'description' => 'Personas, usuarios, roles y matriz de permisos por módulo.',
-                'status' => 'Pendiente',
+                'status' => 'Activo',
             ],
             [
                 'name' => 'Configuración y módulos',
-                'description' => 'Monedas, parámetros generales y activación de módulos por empresa.',
-                'status' => 'Pendiente',
+                'description' => 'Monedas, planes, activación de módulos por empresa y auditoría.',
+                'status' => 'Activo',
             ],
             [
                 'name' => 'Tesorería',
-                'description' => 'Cuentas de caja/banco, ingresos, egresos, gastos y aportes de socios.',
-                'status' => 'Pendiente',
+                'description' => 'Socios, aportes comprometidos, cuentas de caja/banco, ingresos, egresos y pago al banco.',
+                'status' => 'Activo',
             ],
         ];
     }

@@ -1,7 +1,7 @@
 {
-    "AccessControl": false,
+    "AccessControl": true,
     "Organization": true,
-    "Settings": false,
+    "Settings": true,
     "CRM": false,
     "Catalog": false,
     "Inventory": false,
@@ -9,7 +9,7 @@
     "Sales": false,
     "POS": false,
     "Manufacturing": false,
-    "Treasury": false,
+    "Treasury": true,
     "Accounting": false,
     "HR": false,
     "Projects": false,

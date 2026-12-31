@@ -1,9 +1,11 @@
 {
     "name": "Treasury",
     "alias": "treasury",
-    "description": "Módulo de Tesorería, Flujo de Caja, Cuentas y Aportes",
+    "description": "Módulo de Tesorería, Flujo de Caja, Cuentas, Obligaciones y Aportes",
     "keywords": [],
     "priority": 0,
-    "providers": [],
+    "providers": [
+        "Modules\\Treasury\\Providers\\TreasuryServiceProvider"
+    ],
     "files": []
 }
